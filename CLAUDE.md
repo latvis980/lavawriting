@@ -1,6 +1,6 @@
 # lavawriting.com
 
-The owner's site for Lava (a calm writing app for Mac and Windows) and her blog **ADHD charisma**. Astro, static, hosted on Railway (`server.mjs` sends out the built pages; `railway.json` has the settings); DNS at Namecheap. Read `README.md` first; the reasons and the plan are in the Lava repository (`~/Code/Lava`, `docs/LAVAWRITING.md` and `docs/PROMOTION.md`).
+The owner's site for Lava (a calm writing app for Mac and Windows) and her blog **ADHD charisma**. Astro, static, hosted on Railway (`server.mjs` sends out the built pages; Railway finds `npm run build` and `npm run start` by itself); DNS at Namecheap. Read `README.md` first; the reasons and the plan are in the Lava repository (`~/Code/Lava`, `docs/LAVAWRITING.md` and `docs/PROMOTION.md`).
 
 ## Rules
 

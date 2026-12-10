@@ -42,7 +42,7 @@ Then open http://localhost:4321. `npm run build` makes the finished site in `dis
 
 ## Going live
 
-The site runs on **Railway**, like the studio site. Every change that reaches `main` on GitHub is built and published by Railway, usually within two minutes. `server.mjs` is the small web server that sends out the finished pages, and `railway.json` holds Railway's settings. The **Build** workflow on GitHub (`.github/workflows/build.yml`) only checks that the site still builds.
+The site runs on **Railway**, like the studio site. Every change that reaches `main` on GitHub is built and published by Railway, usually within two minutes. `server.mjs` is the small web server that sends out the finished pages. Railway finds the build and start commands in `package.json` by itself, and `.node-version` keeps it on Node 22. The **Build** workflow on GitHub (`.github/workflows/build.yml`) only checks that the site still builds.
 
 ## Things to change by hand
 
