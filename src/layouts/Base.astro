@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '@fontsource-variable/inter/index.css';
+import '../styles/site.css';
+import { SITE, macLink } from '../site';
+
+interface Props {
+  /** The page's own title. The site name is added after it. */
+  title: string;
+  description: string;
+  /** 'article' for blog posts. */
+  type?: 'website' | 'article';
+  image?: string;
+  published?: Date;
+  updated?: Date;
+  /** Structured data for Google (schema.org). */
+  jsonLd?: Record<string, unknown>;
+  /** The home page already says the full name. */
+  bareTitle?: boolean;
+}
+
+const { title, description, type = 'website', image = '/img/og.png', published, updated, jsonLd, bareTitle } = Astro.props;
+const fullTitle = bareTitle ? title : `${title} · ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+const path = Astro.url.pathname;
+const current = (prefix: string) => (prefix === '/' ? path === '/' : path.startsWith(prefix)) ? 'page' : undefined;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FDFCFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1D1B1E" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.blog.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Lava, home">
+          <img src="/img/lava-icon.png" alt="" width="30" height="30" />
+          <span>Lava</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/blog/" aria-current={current('/blog')}>Blog</a>
+          <a href="/about/" aria-current={current('/about')}>About</a>
+          <a class="btn btn-grad" href="/#get">Get Lava</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="about-col">
+          <h2>lavawriting.com</h2>
+          <p>{SITE.tagline}. Designed with ADHD writers in mind.</p>
+          <p>© {year} {SITE.author}</p>
+        </div>
+        <div>
+          <h2>Read</h2>
+          <ul>
+            <li><a href="/blog/">{SITE.blog.name}</a></li>
+            <li><a href="/about/">About me</a></li>
+            <li><a href="/rss.xml">RSS feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Lava</h2>
+          <ul>
+            <li><a href={SITE.lavaPage}>Lava's full page</a></li>
+            <li><a href={macLink}>{SITE.mac.live ? 'Mac App Store' : `Mac: ${SITE.mac.launch}`}</a></li>
+            <li><a href={SITE.windows.store}>Microsoft Store</a></li>
+            <li><a href={SITE.support}>Support</a></li>
+            <li><a href={SITE.privacy}>Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+---
+// DRAFT TEXT: Ksenia rewrites this in her own words before launch.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+const description = `${SITE.author}: former travel and food journalist, writer in two alphabets, and the maker of Lava, a calm writing app.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author,
+    url: `${SITE.url}/about/`,
+    jobTitle: 'Writer and app maker',
+    sameAs: [SITE.studio],
+  },
+};
+---
+<Base title={`About ${SITE.author}`} description={description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">About</p>
+      <h1 class="page-title">Hi, I'm Ksenia</h1>
+    </header>
+    <div class="prose">
+      <p>For twenty years I wrote about travel and food, and I put off nearly every one of those texts until the last possible hour.</p>
+      <p>The words did come, just rarely at the desk: on a walk, in a noisy café, right before falling asleep. So I kept collecting small tricks that made the desk feel more like those places.</p>
+      <p><a href={SITE.lavaPage}>Lava</a> is those tricks in one window. I build it at my studio, <a href={SITE.studio}>Diamond Octopus</a>.</p>
+      <p><a href="/blog/">{SITE.blog.name}</a> is where I write about the rest: work, writing and daily life with a mind that wanders off mid-sentence. I write in English and Russian, often in the same document.</p>
+      <p>You can write to me at <a href="mailto:hi@diamondoctopus.com">hi@diamondoctopus.com</a>.</p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,162 @@
+---
+// The home page. DRAFT TEXT: Ksenia rewrites it in her own words before launch.
+// Rule: never copy sentences from diamondoctopus.com/lava or the store listings
+// (search engines hide copies). Same facts, new words. No health claims.
+import Base from '../layouts/Base.astro';
+import LavaHero from '../components/LavaHero.astro';
+import PostList from '../components/PostList.astro';
+import { SITE, macLink } from '../site';
+import { getPosts } from '../posts';
+
+const posts = (await getPosts()).slice(0, 3);
+const description =
+  'Lava is a calm, distraction-free writing app for Mac and Windows: a plain page, slow lava at the edges, brown noise if you want it. Designed with ADHD writers in mind.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Lava',
+  url: SITE.url,
+  description,
+  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about/` },
+};
+---
+<Base title="Lava: a calm writing app for Mac and Windows" bareTitle description={description} jsonLd={jsonLd}>
+  <div class="wrap hero-wrap">
+    <LavaHero>
+      <p class="eyebrow">Lava · for Mac and Windows</p>
+      <h1 class="hero-title">Writing, with everything else turned down<span class="caret" aria-hidden="true"></span></h1>
+      <p class="hero-lede">
+        A plain page. A slow drift of color around its edges. A low hum, if you want one.
+        Nothing that pings, pops up or keeps score. Lava is a calm writing app, designed with ADHD writers in mind.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-grad" href="#get">Get Lava</a>
+        <a class="btn" href="/blog/">Read the blog</a>
+      </div>
+    </LavaHero>
+  </div>
+
+  <section class="wrap section inside" aria-labelledby="inside">
+    <div class="inside-text">
+      <h2 id="inside" class="section-title">What's on the screen</h2>
+      <dl class="points">
+        <dt>The page you left</dt>
+        <dd>Open Lava and you're back in yesterday's sentence. It saves while you type, so there is no Save button to think about.</dd>
+        <dt>Color at the corner of your eye</dt>
+        <dd>The lava drifts around the page, never across it. It quiets down while you type and moves again when you stop to think. One click pauses it.</dd>
+        <dt>A hum, if you want one</dt>
+        <dd>Brown noise, pink noise or rain, made by the app itself. No playlist to pick, no other tab to open.</dd>
+      </dl>
+    </div>
+    <figure class="shot">
+      <img src="/img/dark.webp" width="2160" height="1350" loading="lazy" decoding="async"
+        alt="Lava at night: a list of documents on the left, an essay on dark paper, and warm lava glowing around the edges" />
+    </figure>
+  </section>
+
+  <section class="wrap section two-col" aria-label="What Lava leaves out, and your files">
+    <div class="card">
+      <h2 class="section-title small">What you won't find</h2>
+      <ul class="nots">
+        <li>Notifications</li>
+        <li>Streaks, badges or goals to fall behind on</li>
+        <li>An account to sign up for</li>
+        <li>Ads or tracking</li>
+        <li>A subscription</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="section-title small">Your words, as plain files</h2>
+      <p>Every document is an ordinary Markdown file in your own folder: iCloud Drive on a Mac, or any folder you like on Windows. Other apps can open them today, and in twenty years.</p>
+      <p>Russian and English in the same document are fine. The formatting shortcuts work without switching keyboard layout.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="get" aria-labelledby="get-title">
+    <h2 id="get-title" class="section-title">Get Lava</h2>
+    <div class="stores">
+      <div class="store">
+        <h3>Mac</h3>
+        {SITE.mac.live ? (
+          <p>In the Mac App Store.</p>
+        ) : (
+          <p>In the Mac App Store on {SITE.mac.launch}. Leave your email on Lava's page to hear when it's out.</p>
+        )}
+        <a class="btn btn-grad" href={macLink}>{SITE.mac.live ? 'Mac App Store' : 'Email me on launch day'}</a>
+      </div>
+      <div class="store">
+        <h3>Windows</h3>
+        <p>In the Microsoft Store now.</p>
+        <a class="btn btn-grad" href={SITE.windows.store}>Microsoft Store</a>
+      </div>
+    </div>
+    <p class="price">Writing in Lava is free. Lava Plus adds the sounds, focus mode, every lava color and export to Word and PDF: one payment, with 30 days to try it first.</p>
+    <p class="more">Screenshots, every feature and the story behind it: <a href={SITE.lavaPage}>Lava's full page</a>.</p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="blog-title">
+    <p class="eyebrow">The blog</p>
+    <h2 id="blog-title" class="section-title"><a href="/blog/">{SITE.blog.name}</a></h2>
+    <p class="blog-lede">{SITE.blog.description}</p>
+    <div class="blog-list"><PostList posts={posts} /></div>
+  </section>
+</Base>
+
+<style>
+  .hero-wrap { max-width: 1180px; }
+  .hero-title {
+    font-family: var(--font-body); font-weight: 600;
+    font-size: clamp(34px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em;
+    margin: 0 0 22px; max-width: 13em; text-wrap: balance;
+  }
+  /* Lava's cursor, standing still. */
+  .caret {
+    display: inline-block; width: 2px; height: 0.9em; margin-left: 0.08em;
+    background: var(--accent); vertical-align: -0.08em; border-radius: 1px;
+  }
+  .hero-lede {
+    font-family: var(--font-body); font-size: clamp(18px, 2.1vw, 21px); line-height: 1.6;
+    color: var(--ink-soft); max-width: 31em; margin: 0 0 30px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .section { margin-top: clamp(72px, 10vw, 120px); }
+  .section-title {
+    font-family: var(--font-body); font-weight: 600; font-size: clamp(26px, 3.6vw, 34px);
+    line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 24px;
+  }
+  .section-title a { color: inherit; text-decoration: none; }
+  .section-title a:hover { text-decoration: underline; }
+  .section-title.small { font-size: 22px; margin-bottom: 16px; }
+
+  .inside { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .points { margin: 0; }
+  .points dt { font-weight: 600; font-size: 17px; margin-top: 22px; }
+  .points dt:first-child { margin-top: 0; }
+  .points dd { margin: 6px 0 0; color: var(--ink-soft); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+  .shot { margin: 0; }
+  .shot img { border-radius: 14px; box-shadow: var(--shadow); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--grad-soft); border-radius: 18px; padding: clamp(24px, 3.5vw, 36px); }
+  .card p { margin: 0 0 12px; font-family: var(--font-body); font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+  .card p:last-child { margin: 0; }
+  .nots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-family: var(--font-body); font-size: 17px; }
+  .nots li { display: flex; gap: 12px; align-items: baseline; color: var(--ink-soft); }
+  .nots li::before { content: ""; flex: none; width: 14px; height: 2px; border-radius: 1px; background: var(--grad); transform: translateY(-0.3em); }
+
+  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .store { border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; align-items: flex-start; }
+  .store h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .store p { margin: 0 0 20px; color: var(--ink-soft); flex: 1; }
+  .price { margin: 24px 0 0; color: var(--ink-soft); max-width: 44em; }
+  .more { margin: 10px 0 0; color: var(--ink-soft); }
+
+  .blog-lede { font-family: var(--font-body); font-size: 18px; color: var(--ink-soft); max-width: 34em; margin: -8px 0 24px; }
+  .blog-list { max-width: 44em; }
+
+  @media (max-width: 820px) {
+    .inside, .two-col, .stores { grid-template-columns: 1fr; }
+  }
+</style>

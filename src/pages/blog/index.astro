@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { SITE } from '../../site';
+import { getPosts } from '../../posts';
+
+const posts = await getPosts();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: SITE.blog.name,
+  description: SITE.blog.description,
+  url: `${SITE.url}/blog/`,
+  author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/about/` },
+};
+---
+<Base title={SITE.blog.name} description={SITE.blog.description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">The blog</p>
+      <h1 class="page-title">{SITE.blog.name}</h1>
+      <p class="page-lede">{SITE.blog.description}</p>
+    </header>
+    <div class="list">
+      <PostList posts={posts} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .list { max-width: var(--line-width); margin: 0 auto; font-size: var(--text-size); }
+</style>
