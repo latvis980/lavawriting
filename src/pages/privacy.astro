@@ -1,0 +1,24 @@
+---
+// Facts about this site only. Lava, the app, has its own policy on diamondoctopus.com.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+const updated = '13 December 2026';
+---
+<Base title="Privacy and cookies" description="What lavawriting.com records about visits, and why.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Privacy</p>
+      <h1 class="page-title">Privacy and cookies</h1>
+    </header>
+    <div class="prose">
+      <p>This site uses <strong>Google Analytics</strong>, through Google Tag Manager, like the rest of my website, <a href={SITE.studio}>diamondoctopus.com</a>. It sets cookies and records visits: which pages were opened, which site, search or link the visit came from, the kind of device and browser, and roughly which country it came from.</p>
+      <p>I use this only to see which posts people find and read, and which of them lead to Lava. I can't see who you are. There are no ads here, and I don't sell or share anything.</p>
+      <p>To leave it out, block cookies for this site in your browser, use a content blocker, or install <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>. Everything here works the same without it. How Google handles the data is in <a href="https://policies.google.com/technologies/partner-sites">Google's own explanation</a>.</p>
+      <p>Nothing else is collected: there are no forms, accounts or comments on this site.</p>
+      <p>Lava, the app, is a separate thing and collects nothing about your writing. Its policy is on <a href={SITE.privacy}>Lava's privacy page</a>.</p>
+      <p>Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p><small>Last updated {updated}.</small></p>
+    </div>
+  </div>
+</Base>
