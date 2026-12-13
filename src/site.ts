@@ -21,6 +21,10 @@ export const SITE = {
   privacy: 'https://diamondoctopus.com/lava/privacy',
   support: 'https://diamondoctopus.com/lava/support',
   studio: 'https://diamondoctopus.com',
+  email: 'hi@diamondoctopus.com',
+
+  /** Google Tag Manager: the same container as diamondoctopus.com, so both sites report to one Google Analytics. */
+  gtm: 'GTM-W4B559CZ',
 
   mac: {
     live: false,

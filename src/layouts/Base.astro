@@ -27,11 +27,15 @@ const imageUrl = new URL(image, SITE.url).href;
 const path = Astro.url.pathname;
 const current = (prefix: string) => (prefix === '/' ? path === '/' : path.startsWith(prefix)) ? 'page' : undefined;
 const year = new Date().getFullYear();
+// Analytics only on the live site, never in the preview on your Mac.
+const analytics = import.meta.env.PROD;
+const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtm}');`;
 ---
 <!doctype html>
 <html lang={SITE.lang}>
   <head>
     <meta charset="utf-8" />
+    {analytics && <script is:inline set:html={gtmScript} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -57,6 +61,9 @@ const year = new Date().getFullYear();
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
+    {analytics && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+    )}
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
@@ -81,7 +88,7 @@ const year = new Date().getFullYear();
         <div class="about-col">
           <h2>lavawriting.com</h2>
           <p>{SITE.tagline}. Designed with ADHD writers in mind.</p>
-          <p>© {year} {SITE.author}</p>
+          <p>© {year} {SITE.author} · <a href="/privacy/">Privacy and cookies</a></p>
         </div>
         <div>
           <h2>Read</h2>
@@ -98,7 +105,7 @@ const year = new Date().getFullYear();
             <li><a href={macLink}>{SITE.mac.live ? 'Mac App Store' : `Mac: ${SITE.mac.launch}`}</a></li>
             <li><a href={SITE.windows.store}>Microsoft Store</a></li>
             <li><a href={SITE.support}>Support</a></li>
-            <li><a href={SITE.privacy}>Privacy</a></li>
+            <li><a href={SITE.privacy}>Lava's privacy</a></li>
           </ul>
         </div>
       </div>
